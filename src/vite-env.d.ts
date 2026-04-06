@@ -1,1 +1,10 @@
 /// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_LOCAL_ONLY?: string;
+  readonly VITE_SYNC_SERVER?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

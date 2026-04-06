@@ -9,13 +9,19 @@ export type TeaType =
 
 export interface TeaEntry {
   id: string;
+  /** Which friend submitted this score. */
+  friendName: string;
   name: string;
   type: TeaType;
   brand: string;
   notes: string;
   aroma: number;
   taste: number;
+  /** Body, texture, smoothness in the mouth. */
+  mouthfeel: number;
   finish: number;
+  /** Natural sweetness / pleasantness vs harsh or flat. */
+  sweetness: number;
   overall: number;
   createdAt: string;
 }

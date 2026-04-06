@@ -1,14 +1,11 @@
 import type { TeaEntry } from "../types";
 import { TEA_TYPES } from "../types";
+import { entryAvg, RATING_DEFINITIONS } from "../lib/ratingDimensions";
 
 interface TeaCardProps {
   tea: TeaEntry;
   onEdit: (tea: TeaEntry) => void;
-  onDelete: (id: string) => void;
-}
-
-function avg(tea: TeaEntry) {
-  return (tea.aroma + tea.taste + tea.finish + tea.overall) / 4;
+  onDelete: (id: string) => void | Promise<void>;
 }
 
 function stars(n: number) {
@@ -23,7 +20,7 @@ export function TeaCard({ tea, onEdit, onDelete }: TeaCardProps) {
     day: "numeric",
     year: "numeric",
   });
-  const average = avg(tea);
+  const average = entryAvg(tea);
 
   return (
     <article className="group rounded-2xl border border-leaf-200/70 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition hover:border-leaf-300 hover:shadow-md">
@@ -33,6 +30,8 @@ export function TeaCard({ tea, onEdit, onDelete }: TeaCardProps) {
             {tea.name}
           </h3>
           <p className="mt-0.5 text-sm text-steam-900/55">
+            <span className="font-medium text-pot-700">{tea.friendName}</span>
+            {" · "}
             <span className="font-medium text-leaf-800">{typeLabel}</span>
             {tea.brand ? (
               <>
@@ -46,7 +45,7 @@ export function TeaCard({ tea, onEdit, onDelete }: TeaCardProps) {
         </div>
         <div
           className="rounded-full bg-amber-50 px-3 py-1 text-sm font-semibold tabular-nums text-amber-800"
-          title="Average of four scores"
+          title="Average of all star rows"
         >
           {average.toFixed(1)} / 5
         </div>
@@ -58,24 +57,20 @@ export function TeaCard({ tea, onEdit, onDelete }: TeaCardProps) {
         </p>
       ) : null}
 
-      <dl className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-        {(
-          [
-            ["Aroma", tea.aroma],
-            ["Taste", tea.taste],
-            ["Finish", tea.finish],
-            ["Overall", tea.overall],
-          ] as const
-        ).map(([label, score]) => (
-          <div key={label} className="rounded-lg bg-leaf-50/90 px-2 py-1.5">
-            <dt className="text-xs font-medium uppercase tracking-wide text-leaf-800/70">
-              {label}
+      <dl className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+        {RATING_DEFINITIONS.map((d) => (
+          <div key={d.key} className="rounded-lg bg-leaf-50/90 px-2 py-1.5">
+            <dt
+              className="text-xs font-medium uppercase tracking-wide text-leaf-800/70"
+              title={d.hint}
+            >
+              {d.label}
             </dt>
             <dd
               className="mt-0.5 font-mono text-steam-900"
-              aria-label={`${label}: ${score} of 5`}
+              aria-label={`${d.label}: ${tea[d.key]} of 5`}
             >
-              {stars(score)}
+              {stars(tea[d.key])}
             </dd>
           </div>
         ))}
