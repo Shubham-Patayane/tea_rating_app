@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    @apply font-sans text-steam-900;
+    background: radial-gradient(
+        ellipse 120% 80% at 50% -20%,
+        #e8f5e9 0%,
+        transparent 50%
+      ),
+      linear-gradient(180deg, #f4faf4 0%, #eef6f0 40%, #e5ebe6 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
