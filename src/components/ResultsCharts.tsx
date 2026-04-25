@@ -38,10 +38,14 @@ function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-leaf-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm">
-      <h3 className="font-display text-lg font-semibold text-pot-900">{title}</h3>
+    <div className="rounded-2xl border border-leaf-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm dark:border-leaf-700/40 dark:bg-steam-900/45">
+      <h3 className="font-display text-lg font-semibold text-pot-900 dark:text-leaf-50">
+        {title}
+      </h3>
       {description ? (
-        <p className="mt-1 text-sm text-steam-900/55">{description}</p>
+        <p className="mt-1 text-sm text-steam-900/55 dark:text-leaf-50/55">
+          {description}
+        </p>
       ) : null}
       <div className="mt-4">{children}</div>
     </div>
@@ -89,6 +93,7 @@ interface ResultsChartsProps {
 }
 
 export function ResultsCharts({ teas }: ResultsChartsProps) {
+  const isDark = document.documentElement.classList.contains("dark");
   const aggregated = aggregateByTea(teas);
   const byFriend = entriesSortedByFriend(teas);
 
@@ -113,6 +118,10 @@ export function ResultsCharts({ teas }: ResultsChartsProps) {
     Math.max(180, 24 + friendBarData.length * 40),
   );
 
+  const chartText = isDark ? "#f4faf4" : "#1c2e22";
+  const chartAxis = isDark ? "#c5e4c8" : "#2a5230";
+  const chartGrid = isDark ? "rgba(197, 228, 200, 0.18)" : "#e3f2e4";
+
   return (
     <section
       className="space-y-6"
@@ -121,11 +130,11 @@ export function ResultsCharts({ teas }: ResultsChartsProps) {
       <div>
         <h2
           id="charts-heading"
-          className="font-display text-2xl font-semibold text-pot-900"
+          className="font-display text-2xl font-semibold text-pot-900 dark:text-leaf-50"
         >
           Charts
         </h2>
-        <p className="mt-1 text-sm text-steam-900/55">
+        <p className="mt-1 text-sm text-steam-900/55 dark:text-leaf-50/55">
           Quick readouts from your tastings — same numbers as the tables below.
         </p>
       </div>
@@ -142,18 +151,18 @@ export function ResultsCharts({ teas }: ResultsChartsProps) {
                 data={teaBarData}
                 margin={{ top: 8, right: 16, left: 4, bottom: 8 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e3f2e4" horizontal />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} horizontal />
                 <XAxis
                   type="number"
                   domain={[0, 5]}
-                  tick={{ fill: "#1c2e22", fontSize: 11 }}
+                  tick={{ fill: chartText, fontSize: 11 }}
                   tickLine={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="label"
                   width={108}
-                  tick={{ fill: "#2a5230", fontSize: 11 }}
+                  tick={{ fill: chartAxis, fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -195,13 +204,15 @@ export function ResultsCharts({ teas }: ResultsChartsProps) {
                 <PolarGrid stroke="#c5e4c8" />
                 <PolarAngleAxis
                   dataKey="dimension"
-                  tick={{ fill: "#2a5230", fontSize: 10 }}
+                  tick={{ fill: chartAxis, fontSize: 10 }}
                 />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend
                   wrapperStyle={{ paddingTop: 8 }}
                   formatter={(value) => (
-                    <span className="text-sm text-steam-900">{value}</span>
+                    <span className="text-sm text-steam-900 dark:text-leaf-50">
+                      {value}
+                    </span>
                   )}
                 />
                 {topForRadar.map((t, i) => (
@@ -232,18 +243,18 @@ export function ResultsCharts({ teas }: ResultsChartsProps) {
               data={friendBarData}
               margin={{ top: 8, right: 16, left: 4, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e3f2e4" horizontal />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} horizontal />
               <XAxis
                 type="number"
                 allowDecimals={false}
-                tick={{ fill: "#1c2e22", fontSize: 11 }}
+                tick={{ fill: chartText, fontSize: 11 }}
                 tickLine={false}
               />
               <YAxis
                 type="category"
                 dataKey="label"
                 width={96}
-                tick={{ fill: "#2a5230", fontSize: 11 }}
+                tick={{ fill: chartAxis, fontSize: 11 }}
                 tickLine={false}
                 axisLine={false}
               />

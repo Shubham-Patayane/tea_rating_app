@@ -135,19 +135,19 @@ export function TeaForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-leaf-200/80 bg-white/70 p-6 shadow-sm backdrop-blur-sm"
+      className="rounded-2xl border border-leaf-200/80 bg-white/70 p-6 shadow-sm backdrop-blur-sm dark:border-leaf-700/40 dark:bg-steam-900/45"
     >
-      <h2 className="font-display text-xl font-semibold text-pot-900">
+      <h2 className="font-display text-xl font-semibold text-pot-900 dark:text-leaf-50">
         {editing ? "Edit tasting" : "Log a tasting"}
       </h2>
-      <p className="mt-1 text-sm text-steam-900/60">
+      <p className="mt-1 text-sm text-steam-900/60 dark:text-leaf-50/65">
         Each friend uses their own name so you can see who scored what and
         everyone’s favorite tea at the end.
       </p>
 
       {!editing ? (
         <label className="mt-5 block">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Your name
           </span>
           <input
@@ -157,9 +157,9 @@ export function TeaForm({
             onChange={(e) => onFriendNameChange(e.target.value)}
             placeholder="Type or pick from list"
             autoComplete="off"
-            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 transition-shadow focus:ring-2"
+            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 transition-shadow focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           />
-          <span className="mt-1 block text-xs text-steam-900/50">
+          <span className="mt-1 block text-xs text-steam-900/50 dark:text-leaf-50/45">
             {knownFriendNames.length > 0
               ? "Click the field to see friends who already have entries, or type someone new."
               : "First entry for this session — type your name."}
@@ -167,7 +167,7 @@ export function TeaForm({
         </label>
       ) : (
         <label className="mt-5 block">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Friend name
           </span>
           <input
@@ -179,7 +179,7 @@ export function TeaForm({
             }
             placeholder="Type or pick from list"
             autoComplete="off"
-            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2"
+            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           />
         </label>
       )}
@@ -204,7 +204,7 @@ export function TeaForm({
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block sm:col-span-2">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Tea name
           </span>
           <input
@@ -214,9 +214,9 @@ export function TeaForm({
             onChange={(e) => onTeaNameChange(e.target.value)}
             placeholder="Type or pick from list"
             autoComplete="off"
-            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 transition-shadow focus:ring-2"
+            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 transition-shadow focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           />
-          <span className="mt-1 block text-xs text-steam-900/50">
+          <span className="mt-1 block text-xs text-steam-900/50 dark:text-leaf-50/45">
             {knownTeaNames.length > 0
               ? "Pick or type a name that’s already in the journal — type and brand fill from the latest entry (you can still change them)."
               : "First tea — type its name; it’ll appear in this list for the next person."}
@@ -224,7 +224,7 @@ export function TeaForm({
         </label>
 
         <label className="block">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Type
           </span>
           <select
@@ -232,7 +232,7 @@ export function TeaForm({
             onChange={(e) =>
               setForm((f) => ({ ...f, type: e.target.value as TeaType }))
             }
-            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2"
+            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           >
             {TEA_TYPES.map((t) => (
               <option key={t.value} value={t.value}>
@@ -243,7 +243,7 @@ export function TeaForm({
         </label>
 
         <label className="block">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Brand / garden
           </span>
           <input
@@ -252,9 +252,9 @@ export function TeaForm({
             onChange={(e) => setForm((f) => ({ ...f, brand: e.target.value }))}
             placeholder="Type or pick from list"
             autoComplete="off"
-            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2"
+            className="w-full rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           />
-          <span className="mt-1 block text-xs text-steam-900/50">
+          <span className="mt-1 block text-xs text-steam-900/50 dark:text-leaf-50/45">
             {knownBrandNames.length > 0
               ? "Optional — reuse a brand so grouping in Results stays consistent."
               : "Optional — add a brand or garden if you use it for grouping."}
@@ -262,7 +262,7 @@ export function TeaForm({
         </label>
 
         <label className="block sm:col-span-2">
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-leaf-800/80 dark:text-leaf-200/80">
             Notes
           </span>
           <textarea
@@ -270,12 +270,12 @@ export function TeaForm({
             onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
             placeholder="Steep time, temperature, impressions…"
             rows={3}
-            className="w-full resize-y rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2"
+            className="w-full resize-y rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-steam-900 outline-none ring-leaf-600/30 focus:ring-2 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50"
           />
         </label>
       </div>
 
-      <div className="mt-6 space-y-3 rounded-xl bg-leaf-50/80 p-4">
+      <div className="mt-6 space-y-3 rounded-xl bg-leaf-50/80 p-4 dark:bg-steam-900/35">
         {RATING_DEFINITIONS.map((d) => (
           <StarRow
             key={d.key}
@@ -303,7 +303,7 @@ export function TeaForm({
           <button
             type="button"
             onClick={onCancelEdit}
-            className="rounded-xl border border-leaf-300 bg-white px-5 py-2.5 text-sm font-medium text-pot-900 transition hover:bg-leaf-50"
+            className="rounded-xl border border-leaf-300 bg-white px-5 py-2.5 text-sm font-medium text-pot-900 transition hover:bg-leaf-50 dark:border-leaf-700/40 dark:bg-steam-900/55 dark:text-leaf-50 dark:hover:bg-steam-900/75"
           >
             Cancel
           </button>
