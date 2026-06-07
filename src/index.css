@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    @apply font-sans text-steam-900;
+    background: radial-gradient(
+        ellipse 120% 80% at 50% -20%,
+        #e8f5e9 0%,
+        transparent 50%
+      ),
+      linear-gradient(180deg, #f4faf4 0%, #eef6f0 40%, #e5ebe6 100%);
+  }
+
+  html.dark body {
+    color: #f4faf4;
+    background: radial-gradient(
+        ellipse 120% 80% at 50% -20%,
+        rgba(255, 255, 255, 0.08) 0%,
+        transparent 60%
+      ),
+      linear-gradient(180deg, #050607 0%, #0b0d10 45%, #060708 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
